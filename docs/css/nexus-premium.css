@@ -1,0 +1,40 @@
+/* NEXUS TIC PREMIUM | CHAT | TecNM 2026
+   Capa de presentación: no cambia la lógica de js/app.js. */
+:root{--nx-ink:#183c3b;--nx-dark:#102f32;--nx-gold:#e6bb7c;--nx-paper:#fbfaf6;--nx-muted:#6d837d;--nx-line:#dfe7df;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--nx-paper);color:var(--nx-ink);-webkit-font-smoothing:antialiased}
+.app-shell{grid-template-columns:264px minmax(0,1fr)}
+.sidebar{background:linear-gradient(175deg,#153d40 0%,#153437 53%,#102d31 100%);padding:30px 21px 24px;gap:19px}
+.brand{padding-bottom:25px}.brand-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#f0cf99,#d7a767);color:#193b3d;box-shadow:0 7px 24px #071a1f30}
+.brand strong{font-size:19px;letter-spacing:.035em}.brand small{letter-spacing:.18em}
+.workspace-card{border-radius:17px;background:#ffffff0b;border-color:#ffffff24;padding:16px 14px}
+.workspace-card strong{font-size:12px}.workspace-icon{background:#4a8075;color:white}
+.conversation-card{border-radius:17px;background:linear-gradient(125deg,#f0d098,#e7b875);box-shadow:0 8px 20px #071c1b24;padding:16px 14px}
+.conversation-icon{background:#ffffff6e}.sidebar-note{margin-top:3px;border:1px solid #ffffff12;background:#ffffff0d;padding:17px;border-radius:17px}
+.sidebar-label{font-size:9px;letter-spacing:.18em}.nexus-side-links{display:flex;flex-direction:column;gap:10px;border-top:1px solid #ffffff24;padding-top:17px}
+.nexus-side-kicker{font-size:9px;font-weight:850;letter-spacing:.17em;color:#bbd3cd}.nexus-side-links a{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#fff;text-decoration:none;background:#ffffff16;border:1px solid #ffffff1d;border-radius:13px;padding:13px 12px;font-size:11px;font-weight:750;transition:background .18s,transform .18s}
+.nexus-side-links a:hover{background:#ffffff28;transform:translateY(-1px)}.nexus-side-links a span{color:var(--nx-gold);font-size:17px}
+.sidebar-bottom{align-items:flex-start;line-height:1.5;color:#c8d8d0;margin-top:auto}
+.main-panel{background:radial-gradient(circle at 85% 5%,#edf3e9 0,transparent 38%),var(--nx-paper)}
+.topbar{background:#ffffffeb;border-bottom:1px solid var(--nx-line);height:90px;padding:15px clamp(20px,3vw,46px);box-shadow:0 3px 14px #183f3406}
+.topbar h1{font-size:23px;font-weight:780;letter-spacing:-.045em}.eyebrow,.tiny-heading{font-size:9px;font-weight:850;letter-spacing:.16em}
+.topbar-heading::before{border-radius:14px;background:linear-gradient(150deg,#214947,#113436);color:var(--nx-gold);box-shadow:0 5px 12px #173c3520}
+.mode-pill{background:#e9f2eb;border:1px solid #d9e8db;color:#2b675e;padding:10px 15px}.icon-button{border-radius:13px}
+.conversation-area{padding:24px clamp(18px,2.3vw,40px) 15px}
+.intro-band{background:linear-gradient(105deg,#ebf3ec 0%,#f3f5ed 65%,#fbf5e8 100%);padding:23px 26px;border-radius:19px;border:1px solid #d7e5d8;border-left:4px solid #d7a763;box-shadow:0 6px 20px #25483a09}
+.intro-band h2{font-size:22px;letter-spacing:-.035em;margin:7px 0}.intro-band p{font-size:12px;line-height:1.65}.topic-pill{padding:9px 15px;border-radius:999px;font-weight:800}
+.messages{margin:12px 0 2px;border-radius:15px;scrollbar-color:#c2d5cb transparent;padding-left:12px;padding-right:12px}
+.message-content{max-width:min(81%,740px)}.bubble{font-size:13px;line-height:1.75;border-radius:9px 20px 20px 20px;padding:19px 21px;border:1px solid #dbe6dc;box-shadow:0 7px 20px #2347390b}
+.user .bubble{background:linear-gradient(145deg,#286e64,#175a56);border:0;border-radius:20px 9px 20px 20px;box-shadow:0 5px 20px #125c4d26}
+.avatar{border-radius:13px}.assistant-avatar{background:#e5eee5}.chat-bottom{border-top-color:#e2eae1;padding-top:12px}
+.composer{background:#fff;border:1px solid #d9e5db;border-radius:19px;padding:12px;box-shadow:0 9px 28px #1d493910;transition:box-shadow .18s,border-color .18s}
+.composer:focus-within{border-color:#77a99b;box-shadow:0 0 0 4px #87b7aa22,0 9px 28px #1d493910}.composer textarea{font-size:13px}
+.send-button{border-radius:14px;width:45px;height:45px;background:linear-gradient(135deg,#2d8071,#185d58);box-shadow:0 5px 13px #266e5e30}
+.info-panel{background:linear-gradient(180deg,#f3f7f0,#edf3ec);padding:25px 18px}.info-card,.details-card{border-radius:18px;box-shadow:0 6px 20px #1c3c3209;padding:23px}
+.detail-item{padding:14px 0}.info-icon{border-radius:14px}.disclaimer{line-height:1.8}
+.nexus-footer{background:#ffffff;border-top:1px solid #e0e8e0;color:#234b45;padding:19px clamp(18px,3vw,42px)}
+.nexus-footer-inner{max-width:1450px;margin:0 auto;display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:20px}
+.nexus-footer-brand{display:flex;gap:10px;align-items:center}.nexus-footer-monogram{width:35px;height:35px;border-radius:10px;background:#1a4844;color:#eecb94;display:grid;place-items:center;font-size:20px;font-weight:900}
+.nexus-footer strong{display:block;font-size:11px;font-weight:850;line-height:1.6}.nexus-footer small,.nexus-footer span:not(.nexus-footer-monogram){display:block;font-size:10px;color:#71867f;line-height:1.6}.nexus-footer-credit,.nexus-footer-meta{min-width:0}.nexus-footer-meta{text-align:right}
+@media(max-width:1050px){.app-shell{grid-template-columns:218px minmax(0,1fr)}.sidebar{padding:24px 15px}.sidebar-note{padding:13px}.nexus-footer-inner{grid-template-columns:1fr 1fr}.nexus-footer-meta{grid-column:1/-1;text-align:left}}
+@media(max-width:680px){.app-shell{display:block}.sidebar{display:none}.topbar{padding:12px 17px;height:78px}.conversation-area{padding:13px 13px 10px}.intro-band{padding:16px 17px;border-radius:15px}.intro-band h2{font-size:17px}.intro-band p{font-size:11px}.message-content{max-width:90%}.bubble{padding:14px 15px;font-size:12px}.nexus-footer{padding:21px 17px}.nexus-footer-inner{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.nexus-footer-meta{text-align:left}.nexus-footer-brand{margin-bottom:2px}}
+@media(prefers-reduced-motion:reduce){.nexus-side-links a,.composer{transition:none}}

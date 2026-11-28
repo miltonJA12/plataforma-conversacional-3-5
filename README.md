@@ -1,41 +1,63 @@
-# Práctica 3.5 — Plataforma conversacional (DEMO)
+# NEXUS TIC | Práctica 3.5 — Plataforma conversacional
 
-Material inicial preparado a partir del documento proporcionado por el estudiante.
-Esta carpeta puede vivir dentro de `nexus-aula-vr` sin modificar la aplicación VR existente.
-No incluye servicios AWS/n8n configurados ni una plataforma funcional todavía.
+**Proyecto académico de Ingeniería en Tecnologías de la Información y Comunicaciones**
 
-## Estructura
+**Autor:** Milton Juarez Austria  
+**Institución:** Tecnológico Nacional de México  
+**Año:** 2026
 
-- `sql/`: anexos SQL originales del documento (6 tablas y 15 procedimientos).
-- `backend/lambda_data/`: primer ejemplo de Lambda con `GET /health` (sin RDS todavía).
-- `backend/lambda_ws/`: reservado para conexiones WebSocket dentro de VPC.
-- `backend/lambda_ws_notify/`: reservado para notificación fuera de VPC.
-- `chat/`: aplicación web independiente (pendiente de implementar).
-- `monitor/`: aplicación web independiente (pendiente de implementar).
-- `tests/`: evento de prueba para Lambda.
-- `docs/`: evidencias de implementación (sin credenciales).
+## Aplicaciones públicas
 
-## Orden SQL obligatorio
+- **Chat — Aula de consultas:** https://miltonja12.github.io/plataforma-conversacional-3-5/
+- **Monitor — Centro de control (repositorio independiente):** https://miltonja12.github.io/nexus-tic-monitor-3-5/
+- **Repositorio de Monitor:** https://github.com/miltonJA12/nexus-tic-monitor-3-5
 
-1. `sql/01_esquema.sql`
-2. `sql/02_datos_prueba.sql`
-3. `sql/04_procedimientos_almacenados.sql`
-4. `sql/03_verificacion.sql`
+## Descripción
 
-Los SQL deben ejecutarse en un **RDS MySQL 8 nuevo y privado** desde un cliente autorizado dentro de la VPC. **No** ejecutar contra bases de producción.
+NEXUS TIC es un laboratorio académico que integra una interfaz web conversacional con inteligencia artificial, orquestación visual, funciones serverless, almacenamiento privado de demostración y un tablero de seguimiento en tiempo real.
 
-Conteos esperados en una BD nueva luego de los datos DEMO: 1 usuario, 5 temas, 2 conversaciones, 8 mensajes, 2 eventos, 0 conexiones WebSocket. Se verifican 15 procedimientos `sp_pc35_*`.
+El Chat permite enviar preguntas de tecnología a n8n mediante un Webhook HTTPS. El flujo consulta AWS Lambda por medio de API Gateway, recupera el contexto previo desde Amazon RDS MySQL, solicita la respuesta a OpenAI (nodo nativo o Responses API por HTTP Request), guarda el resultado y devuelve la contestación. Después de confirmar el guardado, se envía una notificación WebSocket para que el Monitor actualice sus estadísticas.
 
-## Arquitectura requerida
+## Tecnologías utilizadas
 
-Chat (GitHub Pages) → n8n HTTPS → API Gateway HTTP → pc35-data (Lambda VPC) → RDS MySQL 8 → OpenAI mediante n8n → Lambda confirma COMMIT → n8n notifica a `pc35-ws-notify` fuera de VPC → API Gateway WebSocket → Monitor.
+- **Frontend:** HTML5, CSS3 y JavaScript; publicación estática mediante GitHub Pages.
+- **Automatización e IA:** n8n Cloud, OpenAI nativo y HTTP Request a Responses API.
+- **Backend:** AWS Lambda con Python y Amazon API Gateway HTTP.
+- **Persistencia:** Amazon RDS MySQL privado, consultas y procedimientos almacenados.
+- **Actualización en vivo:** API Gateway WebSocket, Lambda y notificaciones hacia Monitor.
+- **Seguridad de laboratorio:** encabezado interno `X-Lab-Key` entre n8n y Lambda, CORS y credenciales fuera del navegador.
 
-Chat y Monitor serán sitios estáticos independientes y, según rúbrica, deben entregarse en repositorios y URLs de GitHub Pages separados. Esta carpeta es **solo el espacio de desarrollo inicial**.
+## Estructura del repositorio
 
-## Seguridad y presupuesto
+```text
+backend/  Funciones y material de desarrollo de Lambda
+chat/     Archivos de desarrollo de la interfaz conversacional
+docs/     Versión publicada en GitHub Pages (Chat)
+monitor/  Material de desarrollo del tablero original
+sql/      Esquema, datos de prueba, procedimientos y verificaciones
+tests/    Casos de prueba del laboratorio
+```
 
-- No incluir contraseñas SQL, claves OpenAI ni X-Lab-Key en GitHub, HTML, JS o capturas.
-- El monitor es DEMO público y no tiene login; nunca introducir datos reales.
-- RDS no debe tener acceso público; SG 3306 solo desde Lambda/cliente privado autorizado.
-- Antes de crear recursos AWS, comprobar presupuesto y costos; el uso de RDS, EC2, NAT y endpoints puede generar cargos.
-- Mantener los servicios hasta evaluación y planear su limpieza.
+> La copia publicada en GitHub Pages del Chat está en `docs/`. El Monitor dispone de su propio repositorio independiente.
+
+## Arquitectura
+
+```text
+Chat (GitHub Pages)
+  → Webhook n8n
+  → API Gateway HTTP → AWS Lambda Python → RDS MySQL privado
+  → n8n / OpenAI (nativo o Responses API)
+  → Lambda guarda el mensaje y confirma la operación
+  → n8n responde al Chat y envía metadatos WebSocket
+  → Monitor (GitHub Pages) actualiza el resumen vía REST
+```
+
+## Alcance y seguridad
+
+El proyecto se diseñó únicamente como **demostración académica**. Los datos son ficticios y compartidos; no hay autenticación de visitantes. No introducir información personal, credenciales ni secretos. Los endpoints publicados no deben considerarse una arquitectura preparada para producción. Al terminar la evaluación deben desactivarse los recursos innecesarios para controlar costos.
+
+## Autor y créditos
+
+**Milton Juarez Austria**  
+Ingeniería en Tecnologías de la Información y Comunicaciones  
+**Tecnológico Nacional de México · 2026**

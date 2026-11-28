@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7ff">
-  <meta name="description" content="Práctica 3.5: Chat académico de Ingeniería en TIC integrado con n8n y AWS.">
+  <meta name="theme-color" content="#173e3c">
+  <meta name="description" content="NEXUS TIC: aula de consultas académicas con OpenAI, n8n, AWS Lambda y MySQL. Proyecto demostrativo del TecNM, 2026.">
   <title>NEXUS TIC | Aula de consultas</title>
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/app.js" type="module"></script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/nexus-theme.css">
+  <link rel="stylesheet" href="./css/nexus-premium.css">
 </head>
 <body>
   <div class="app-shell">
@@ -32,15 +33,19 @@
         <div class="note-heading"><span aria-hidden="true">◈</span> Arquitectura</div>
         <p>Chat web → n8n → AWS API Gateway → Lambda → RDS MySQL → OpenAI.</p>
       </div>
-      <div class="sidebar-bottom">
+              <div class="nexus-side-links">
+          <span class="nexus-side-kicker">ECOSISTEMA NEXUS</span>
+          <a href="https://miltonja12.github.io/nexus-tic-monitor-3-5/" target="_blank" rel="noopener noreferrer">Abrir centro de control <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="sidebar-bottom">
         <span class="mini-pulse" aria-hidden="true"></span>
-        <span>Ingeniería TIC · Práctica 3.5</span>
+        <span>Milton Juarez Austria · TecNM · 2026</span>
       </div>
     </aside>
 
     <main class="main-panel">
       <header class="topbar">
-        <div class="topbar-heading"><span class="eyebrow">AULA DIGITAL / INGENIERIA TIC</span><h1>Aula de consultas</h1></div>
+        <div class="topbar-heading"><span class="eyebrow">TECNM · INGENIERÍA TIC · 2026</span><h1>Aula de consultas</h1></div>
         <div class="topbar-actions">
           <span class="mode-pill"><span class="mode-dot"></span> Práctica 3.5</span>
           <button type="button" class="icon-button" id="openSettings" aria-label="Configurar conexión" title="Configurar conexión">⚙</button>
@@ -50,7 +55,7 @@
       <div class="chat-layout">
         <section class="conversation-area" aria-label="Conversación con el asistente">
           <div class="intro-band">
-            <div><span class="tiny-heading">TU SESIÓN</span><h2>Redes de computadoras</h2><p>Consultas de tecnología con registro en MySQL.</p></div>
+            <div><span class="tiny-heading">APRENDE CON INTELIGENCIA ARTIFICIAL</span><h2>Redes de computadoras</h2><p>Pregunta, profundiza y consulta respuestas almacenadas en MySQL.</p></div>
             <span class="topic-pill">Redes</span>
           </div>
 
@@ -75,12 +80,19 @@
         <aside class="info-panel" aria-label="Detalles de la sesión">
           <div class="info-card"><div class="info-icon" aria-hidden="true">✧</div><h3>Guía de estudio</h3><p>Consulta conceptos, ejemplos y explicaciones sobre redes y tecnologías digitales.</p></div>
           <div class="details-card"><h3>Detalles</h3><div class="detail-item"><span>Tema activo</span><strong>Redes</strong></div><div class="detail-item"><span>Motor de IA</span><strong>GPT-4o-mini</strong></div><div class="detail-item"><span>Persistencia</span><strong>Amazon RDS</strong></div></div>
-          <p class="disclaimer">Demostración académica. Las respuestas de IA pueden contener errores: verifica los datos importantes.</p>
+          <p class="disclaimer">Proyecto académico DEMO. Solo información ficticia y de prueba. Verifica las respuestas generadas por IA.</p>
         </aside>
       </div>
     </main>
   </div>
 
+  <footer class="nexus-footer" id="pie-de-pagina" aria-label="Créditos del proyecto">
+    <div class="nexus-footer-inner">
+      <div class="nexus-footer-brand"><span class="nexus-footer-monogram">N</span><div><strong>NEXUS TIC</strong><small>Práctica 3.5 · Plataforma conversacional</small></div></div>
+      <div class="nexus-footer-credit"><strong>Milton Juarez Austria</strong><span>Ingeniería en Tecnologías de la Información y Comunicaciones</span></div>
+      <div class="nexus-footer-meta"><strong>Tecnológico Nacional de México</strong><span>© 2026 · Proyecto académico demostrativo</span></div>
+    </div>
+  </footer>
   <dialog id="settingsDialog" aria-labelledby="settingsTitle">
     <form id="settingsForm" class="settings-form">
       <div class="dialog-header"><div><span class="eyebrow">CONFIGURACIÓN LOCAL</span><h2 id="settingsTitle">Conexión del Chat</h2></div><button type="button" class="close-dialog" id="closeSettings" aria-label="Cerrar">×</button></div>
