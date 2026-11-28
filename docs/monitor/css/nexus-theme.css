@@ -1,0 +1,177 @@
+/* NEXUS TIC - CENTRO DE CONTROL */
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #F7F7F2;
+  color: #243A40;
+}
+
+body { background: #F7F7F2; }
+
+.sidebar {
+  background: #20303C;
+  border-right: 0;
+  color: #F5F6F1;
+}
+
+.brand strong { color: #FFFFFF; }
+.brand small { color: #C5D5D8; }
+
+.brand-mark {
+  background: #E8BA78;
+  color: #20303C;
+  border-radius: 11px;
+  box-shadow: none;
+  font-weight: 900;
+}
+
+.side-divider { background: #42535E; }
+.side-caption { color: #BDCED0; }
+
+.nav-active {
+  background: #344B56;
+  border-color: #4B616B;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.nav-active > span:first-child { color: #E8BA78; }
+.nav-dot { background: #70C09E; }
+
+.side-note {
+  background: #2D444E;
+  color: #C8D9D9;
+  border-radius: 12px;
+}
+
+.side-note-title { color: #F1C487; }
+.sidebar-footer { color: #B6C8CA; }
+
+.topbar {
+  background: #FFFEFA;
+  border-bottom-color: #DFE5DC;
+}
+
+.topbar > div:first-child {
+  position: relative;
+  padding-left: 53px;
+}
+
+.topbar > div:first-child::before {
+  content: "N";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: #20303C;
+  color: #E8BA78;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.topbar h1 { color: #203B42; }
+.eyebrow { color: #467F76; }
+
+.mode-chip, .panel-tag {
+  background: #E4EEE7;
+  color: #326E62;
+}
+
+.refresh-btn {
+  border-color: #D6E1D7;
+  color: #285951;
+}
+
+.refresh-btn:hover { background: #EAF2EA; }
+
+.welcome {
+  background: #E6EEE8;
+  border: 1px solid #D5E2D8;
+  border-left: 5px solid #C79655;
+  border-radius: 13px;
+}
+
+.welcome h2 { color: #203B42; }
+.welcome p { color: #688078; }
+
+.welcome-tag {
+  background: #FFFEFA;
+  border-color: #D7E3D7;
+  color: #41786A;
+}
+
+.metric-card, .panel {
+  border: 1px solid #DCE5DC;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #273A3210;
+}
+
+.metric-top { color: #647A76; }
+
+.metric-icon {
+  background: #E9EFE7;
+  color: #357367;
+}
+
+.metric-value { color: #203D43; }
+
+.metric-card p, .status-line { color: #718780; }
+
+.panel-heading h2, .service-row strong {
+  color: #244047;
+}
+
+.bar-label { color: #4B6864; }
+.bar-track { background: #E8EEE7; }
+
+.bar-fill {
+  background: linear-gradient(90deg, #28766A, #72B0A0);
+}
+
+.bar-number { color: #28554F; }
+
+.service-icon {
+  background: #E9EFE8;
+  color: #3B796C;
+}
+
+.info-note {
+  background: #F1F4ED;
+  color: #698078;
+}
+
+.pc35-history-scroll {
+  border-color: #DCE5DC;
+}
+
+.pc35-history-table th {
+  background: #E8EFE8;
+  color: #45635E;
+}
+
+.pc35-history-table td {
+  border-top-color: #E1E8DF;
+  color: #344E4B;
+}
+
+.pc35-history-table tbody tr:hover {
+  background: #F3F7F0;
+}
+
+.pc35-history-state.active {
+  background: #E1F3E6;
+  color: #2E795D;
+}
+
+@media (max-width: 690px) {
+  .topbar > div:first-child { padding-left: 47px; }
+  .topbar > div:first-child::before {
+    width: 35px;
+    height: 35px;
+  }
+}

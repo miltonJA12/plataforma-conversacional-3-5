@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Práctica 3.5: Chat académico de Ingeniería en TIC integrado con n8n y AWS.">
+  <title>NEXUS TIC | Aula de consultas</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" type="module"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./css/nexus-theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Información del proyecto">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">N</div>
+        <div><strong>NEXUS<span class="brand-dot">.</span> TIC</strong><small>AULA DIGITAL</small></div>
+      </div>
+      <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+      <div class="workspace-card">
+        <div class="workspace-icon" aria-hidden="true">◎</div>
+        <div><strong>Asistente académico</strong><span>Práctica 3.5 · Chat IA</span></div>
+      </div>
+      <div class="sidebar-label">CONVERSACIÓN</div>
+      <div class="conversation-card">
+        <span class="conversation-icon" aria-hidden="true">⌘</span>
+        <div><strong>Redes de computadoras</strong><span>Consultas sobre redes</span></div>
+      </div>
+      <div class="sidebar-note">
+        <div class="note-heading"><span aria-hidden="true">◈</span> Arquitectura</div>
+        <p>Chat web → n8n → AWS API Gateway → Lambda → RDS MySQL → OpenAI.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="mini-pulse" aria-hidden="true"></span>
+        <span>Ingeniería TIC · Práctica 3.5</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-heading"><span class="eyebrow">AULA DIGITAL / INGENIERIA TIC</span><h1>Aula de consultas</h1></div>
+        <div class="topbar-actions">
+          <span class="mode-pill"><span class="mode-dot"></span> Práctica 3.5</span>
+          <button type="button" class="icon-button" id="openSettings" aria-label="Configurar conexión" title="Configurar conexión">⚙</button>
+        </div>
+      </header>
+
+      <div class="chat-layout">
+        <section class="conversation-area" aria-label="Conversación con el asistente">
+          <div class="intro-band">
+            <div><span class="tiny-heading">TU SESIÓN</span><h2>Redes de computadoras</h2><p>Consultas de tecnología con registro en MySQL.</p></div>
+            <span class="topic-pill">Redes</span>
+          </div>
+
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="chat-row assistant">
+              <span class="avatar assistant-avatar" aria-hidden="true">✦</span>
+              <div class="message-content"><span class="message-author">Asistente TIC</span><div class="bubble">¡Hola! Soy tu asistente académico. Puedes preguntarme sobre redes y tecnologías de la información. ¿Qué te gustaría aprender hoy?</div></div>
+            </div>
+          </div>
+
+          <div class="chat-bottom">
+            <div id="status" class="status-line" role="status"><span class="status-dot"></span> Listo para probar. Inicia la escucha en n8n antes de enviar.</div>
+            <form id="chatForm" class="composer">
+              <label class="sr-only" for="question">Escribe tu pregunta</label>
+              <textarea id="question" name="question" rows="2" maxlength="4000" placeholder="Escribe una pregunta sobre redes..." required></textarea>
+              <button id="sendButton" class="send-button" type="submit" aria-label="Enviar pregunta" title="Enviar pregunta">➤</button>
+            </form>
+            <div class="composer-footer"><span>Enter para enviar · Shift + Enter para nueva línea</span><button type="button" id="clearScreen" class="text-button">Limpiar pantalla</button></div>
+          </div>
+        </section>
+
+        <aside class="info-panel" aria-label="Detalles de la sesión">
+          <div class="info-card"><div class="info-icon" aria-hidden="true">✧</div><h3>Guía de estudio</h3><p>Consulta conceptos, ejemplos y explicaciones sobre redes y tecnologías digitales.</p></div>
+          <div class="details-card"><h3>Detalles</h3><div class="detail-item"><span>Tema activo</span><strong>Redes</strong></div><div class="detail-item"><span>Motor de IA</span><strong>GPT-4o-mini</strong></div><div class="detail-item"><span>Persistencia</span><strong>Amazon RDS</strong></div></div>
+          <p class="disclaimer">Demostración académica. Las respuestas de IA pueden contener errores: verifica los datos importantes.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <form id="settingsForm" class="settings-form">
+      <div class="dialog-header"><div><span class="eyebrow">CONFIGURACIÓN LOCAL</span><h2 id="settingsTitle">Conexión del Chat</h2></div><button type="button" class="close-dialog" id="closeSettings" aria-label="Cerrar">×</button></div>
+      <p>Utiliza la dirección publicada del servicio para enviar tus consultas.</p>
+      <label for="webhookUrl">Webhook del servicio (n8n)</label>
+      <input type="url" id="webhookUrl" spellcheck="false" required>
+      <label for="conversationId">ID de conversación en MySQL</label>
+      <input type="text" id="conversationId" spellcheck="false" maxlength="36" required>
+      <div class="security-note">Nunca coloques <code>LAB_API_KEY</code> ni una clave de OpenAI en esta página. Las credenciales pertenecen a n8n o al backend.</div>
+      <div class="dialog-buttons"><button type="button" class="secondary-button" id="cancelSettings">Cancelar</button><button type="submit" class="primary-button">Guardar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
