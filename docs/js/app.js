@@ -121,6 +121,110 @@ async function sendQuestion(event) {
   }
 }
 
+// =============================================
+// PC35_NUEVA_CONVERSACION_V1
+// El Chat solo llama al Webhook publico de n8n.
+// Nunca envia X-Lab-Key desde el navegador.
+// =============================================
+const newConversationDialog = $('newConversationDialog');
+const newConversationForm = $('newConversationForm');
+const newConversationButton = $('newConversationBtn');
+const newConversationSubmit = $('newConversationSubmit');
+let creatingConversation = false;
+
+function applyConversationLabel(title, theme) {
+  const sidebarTitle = document.querySelector('.conversation-card strong');
+  const introTitle = document.querySelector('.intro-band h2');
+  const topicChip = document.querySelector('.intro-band .topic-pill');
+  const topicDetail = document.querySelector('.details-card .detail-item strong');
+  if (sidebarTitle) sidebarTitle.textContent = title;
+  if (introTitle) introTitle.textContent = title;
+  if (topicChip) topicChip.textContent = theme;
+  if (topicDetail) topicDetail.textContent = theme;
+}
+
+async function createNewConversation(event) {
+  event.preventDefault();
+  if (busy || creatingConversation) return;
+
+  const title = $('newConversationTitle').value.trim();
+  const themeId = Number($('newConversationTopic').value);
+  const themeName = $('newConversationTopic').selectedOptions[0]?.textContent.trim() || 'Tema';
+  if (!title || title.length < 2 || title.length > 180 || ![1, 2, 3, 4, 5].includes(themeId)) {
+    setStatus('Selecciona un tema y escribe un título válido.', 'error');
+    return;
+  }
+
+  const { url } = getConfig();
+  if (!url.includes('/webhook/')) {
+    setStatus('Configura primero el Webhook de producción de n8n.', 'error');
+    return;
+  }
+
+  creatingConversation = true;
+  newConversationButton.disabled = true;
+  newConversationSubmit.disabled = true;
+  sendButton.disabled = true;
+  question.disabled = true;
+  setStatus('Creando conversación mediante n8n y AWS Lambda...', 'working');
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accion: 'crear_conversacion', tema_id: themeId, titulo: title }),
+      signal: controller.signal,
+    });
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); } catch { throw new Error('n8n no devolvió JSON de creación. Revisa la rama crear_conversacion.'); }
+
+    if (!response.ok || result?.ok === false) {
+      throw new Error(result?.mensaje || result?.message || result?.error?.message || `No se pudo crear la conversación (HTTP ${response.status}).`);
+    }
+
+    const id = result?.datos?.id || result?.datos?.conversation_id || result?.conversation_id || result?.id || result?.data?.id;
+    if (typeof id !== 'string' || !UUID_RE.test(id)) {
+      throw new Error('n8n no devolvió el UUID de la nueva conversación. La operación puede haberse realizado en MySQL: compruébalo antes de intentar otra vez.');
+    }
+
+    // Cambiamos la conversación activa solo después de verificar el UUID real de MySQL.
+    sessionStorage.setItem('pc35.conversation', id);
+    sessionStorage.setItem('pc35.conversationTitle', title);
+    sessionStorage.setItem('pc35.conversationTheme', themeName);
+    applyConversationLabel(title, themeName);
+    messages.replaceChildren();
+    addMessage('assistant', `¡Conversación "${title}" creada! Ya puedes hacer tu primera pregunta sobre ${themeName}.`);
+    newConversationDialog.close();
+    setStatus('Nueva conversación creada y seleccionada. El Monitor se actualizará al recibir el evento de n8n.');
+    question.focus();
+  } catch (error) {
+    console.error('[PC35] Nueva conversación:', error);
+    setStatus(`No se confirmó la creación: ${explainError(error)}`, 'error');
+  } finally {
+    clearTimeout(timeout);
+    creatingConversation = false;
+    newConversationButton.disabled = false;
+    newConversationSubmit.disabled = false;
+    sendButton.disabled = false;
+    question.disabled = false;
+  }
+}
+
+newConversationButton.addEventListener('click', () => {
+  if (busy || creatingConversation) return;
+  newConversationDialog.showModal();
+});
+$('newConversationCancel').addEventListener('click', () => newConversationDialog.close());
+newConversationForm.addEventListener('submit', createNewConversation);
+
+const savedConversationTitle = sessionStorage.getItem('pc35.conversationTitle');
+const savedConversationTheme = sessionStorage.getItem('pc35.conversationTheme');
+if (savedConversationTitle && savedConversationTheme) {
+  applyConversationLabel(savedConversationTitle, savedConversationTheme);
+}
 function openSettings() {
   const config = getConfig();
   $('webhookUrl').value = config.url;

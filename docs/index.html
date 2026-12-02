@@ -11,7 +11,27 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/nexus-theme.css">
   <link rel="stylesheet" href="./css/nexus-premium.css">
-</head>
+  <!-- PC35: controles de creación de conversaciones -->
+  <style>
+  .pc35-new-button{border:1px solid #bad1c5;border-radius:12px;background:#e6f2e9;color:#184c45;font-family:inherit;font-size:12px;font-weight:700;line-height:1.4;padding:10px 14px;cursor:pointer;white-space:nowrap}
+  .pc35-new-button:hover{background:#d6ebdd}.pc35-new-button:disabled{opacity:.58;cursor:wait}
+  .pc35-new-dialog{width:min(92vw,470px);max-width:470px;border:1px solid #dbe6dc;background:#fffefb;box-shadow:0 25px 80px #143b3740;border-radius:20px;padding:0;color:#183c3b}
+  .pc35-new-dialog::backdrop{background:#071d1f9c;backdrop-filter:blur(3px)}
+  .pc35-new-form{display:flex;flex-direction:column;gap:11px;padding:30px}
+  .pc35-new-eyebrow{color:#638779;font-size:10px;font-weight:800;letter-spacing:.12em}
+  .pc35-new-form h2{margin:0;font-size:24px;line-height:1.25}
+  .pc35-new-form p{margin:0 0 4px;font-size:12px;line-height:1.7;color:#627971}
+  .pc35-new-form label{font-size:12px;font-weight:800}
+  .pc35-new-form input,.pc35-new-form select{width:100%;box-sizing:border-box;border:1px solid #cbdcd1;border-radius:11px;background:white;color:#183c3b;padding:12px;font:inherit;font-size:13px}
+  .pc35-new-form input:focus,.pc35-new-form select:focus{outline:3px solid #b3daca;outline-offset:1px}
+  .pc35-new-form .pc35-new-hint{font-size:11px;color:#7e6550;background:#fdf6e8;padding:10px;border-radius:10px}
+  .pc35-new-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+  .pc35-new-actions button{border-radius:11px;padding:11px 14px;font-size:12px;font-weight:750;cursor:pointer}
+  .pc35-new-cancel{background:white;color:#29524b;border:1px solid #cbdcd1}
+  .pc35-new-submit{background:#1d665b;color:white;border:1px solid #1d665b}
+  .pc35-new-actions button:disabled{opacity:.6;cursor:wait}
+  @media(max-width:550px){.pc35-new-button{font-size:11px;padding:8px 10px}.pc35-new-form{padding:23px}.pc35-new-actions{flex-direction:column-reverse}.pc35-new-actions button{width:100%}}
+  </style></head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Información del proyecto">
@@ -48,6 +68,7 @@
         <div class="topbar-heading"><span class="eyebrow">TECNM · INGENIERÍA TIC · 2026</span><h1>Aula de consultas</h1></div>
         <div class="topbar-actions">
           <span class="mode-pill"><span class="mode-dot"></span> Práctica 3.5</span>
+          <button id="newConversationBtn" type="button" class="pc35-new-button" title="Crear una nueva conversacion">+ Nueva conversación</button>
           <button type="button" class="icon-button" id="openSettings" aria-label="Configurar conexión" title="Configurar conexión">⚙</button>
         </div>
       </header>
@@ -93,6 +114,29 @@
       <div class="nexus-footer-meta"><strong>Tecnológico Nacional de México</strong><span>© 2026 · Proyecto académico demostrativo</span></div>
     </div>
   </footer>
+  <!-- PC35: creacion de conversaciones mediante Webhook n8n -->
+  <dialog id="newConversationDialog" class="pc35-new-dialog" aria-labelledby="newConversationTitleHeading">
+    <form id="newConversationForm" class="pc35-new-form">
+      <span class="pc35-new-eyebrow">NEXUS TIC · PRÁCTICA 3.5</span>
+      <h2 id="newConversationTitleHeading">Nueva conversación</h2>
+      <p>Elige un tema y un título. La conversación se guardará en Amazon RDS por medio de n8n y AWS Lambda.</p>
+      <label for="newConversationTopic">Tema académico</label>
+      <select id="newConversationTopic" required>
+        <option value="1">Inteligencia artificial</option>
+        <option value="2" selected>Redes</option>
+        <option value="3">Programación</option>
+        <option value="4">Bases de datos</option>
+        <option value="5">Internet de las cosas</option>
+      </select>
+      <label for="newConversationTitle">Título de la conversación</label>
+      <input id="newConversationTitle" type="text" required minlength="2" maxlength="180" value="Nueva conversación sobre redes" placeholder="Ej. Fundamentos de redes">
+      <p class="pc35-new-hint">Modo DEMO: las conversaciones son compartidas y no deben incluir información privada.</p>
+      <div class="pc35-new-actions">
+        <button type="button" id="newConversationCancel" class="pc35-new-cancel">Cancelar</button>
+        <button type="submit" id="newConversationSubmit" class="pc35-new-submit">Crear conversación</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="settingsDialog" aria-labelledby="settingsTitle">
     <form id="settingsForm" class="settings-form">
       <div class="dialog-header"><div><span class="eyebrow">CONFIGURACIÓN LOCAL</span><h2 id="settingsTitle">Conexión del Chat</h2></div><button type="button" class="close-dialog" id="closeSettings" aria-label="Cerrar">×</button></div>
